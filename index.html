@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>CFA Level I Mind Map — Topics &amp; Learning Outcomes</title>
+<meta name="description" content="An interactive, zoomable mind map of the CFA Level I curriculum: 10 topics, 93 learning modules and all 365 learning outcome statements.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div id="app">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1200"
+       preserveAspectRatio="xMidYMid meet" aria-label="CFA Level I curriculum mind map"></svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <strong>CFA Level I Mind Map</strong>
+      <span>2026 CURRICULUM</span>
+    </div>
+
+    <button class="btn" id="back" title="Zoom out one level (Esc)">← Back</button>
+
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+
+    <div class="tools">
+      <div class="search">
+        <span class="mag">⌕</span>
+        <input id="q" type="search" placeholder="Search 365 outcomes…  ( / )"
+               autocomplete="off" spellcheck="false">
+        <div class="results" id="results"></div>
+      </div>
+      <button class="btn" id="theme" title="Toggle light / dark">◐</button>
+      <button class="btn" id="panel-toggle" title="Show or hide the list panel">☰</button>
+    </div>
+  </header>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head" id="panel-head"></div>
+    <div class="panel-body" id="panel-body"></div>
+    <div class="panel-foot" id="panel-foot"></div>
+  </aside>
+
+  <div class="hint">
+    <span><kbd>click</kbd> a bubble to zoom in</span>
+    <span><kbd>Esc</kbd> back</span>
+    <span><kbd>scroll</kbd> zoom · <kbd>drag</kbd> pan</span>
+    <span><kbd>[</kbd> <kbd>]</kbd> prev / next module</span>
+    <span>click an outcome card to mark it studied</span>
+  </div>
+
+  <div class="tip" id="tip"></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
