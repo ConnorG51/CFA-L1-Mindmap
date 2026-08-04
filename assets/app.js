@@ -335,8 +335,17 @@
     flyTo(fitBox(lastBox, lastBox.pad), ms == null ? 320 : ms);
   }
 
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function flyTo(t, ms) {
     target = t;
+    if (reduceMotion) {
+      if (anim) { cancelAnimationFrame(anim); anim = null; }
+      cam.cx = t.cx; cam.cy = t.cy; cam.w = t.w;
+      applyCamera();
+      return;
+    }
     var from = { cx: cam.cx, cy: cam.cy, w: cam.w };
     var t0 = performance.now();
     var dur = ms == null ? 720 : ms;
@@ -1142,13 +1151,11 @@
      boot
    * ---------------------------------------------------------------- */
 
+  /* the head script has already resolved the theme; this only wires the toggle */
   function initTheme() {
-    var saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
-    var theme = saved ||
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light" : "dark");
-    document.documentElement.setAttribute("data-theme", theme);
+    if (!document.documentElement.getAttribute("data-theme")) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
     $("#theme").addEventListener("click", function () {
       var cur = document.documentElement.getAttribute("data-theme");
       var nxt = cur === "dark" ? "light" : "dark";
